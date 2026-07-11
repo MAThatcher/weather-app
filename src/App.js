@@ -21,27 +21,35 @@ function App() {
   }
  
   const dateBuilder = (d) => {
-    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
-    let day = days[d.getDay()]
-    let date = d.getDate();
-    let month = months[d.getMonth()]
-    let year  = d.getFullYear();
+    const day = days[d.getDay()]
+    const date = d.getDate();
+    const month = months[d.getMonth()]
+    const year  = d.getFullYear();
 
     return `${day} ${date}, ${month} ${year}`
   }
 
+  const getAppClassName = () => {
+    if (typeof weather.main === "undefined") {
+      return 'app';
+    }
+    if (weather.main.temp > 90) {
+      return 'app hot';
+    }
+    if (weather.main.temp > 65) {
+      return 'app warm';
+    }
+    if (weather.main.temp > 32) {
+      return 'app chill';
+    }
+    return 'app';
+  }
+
   return (
-    <div className={(typeof weather.main != "undefined") 
-      ? ((weather.main.temp> 32) 
-        ? ((weather.main.temp> 65) 
-          ? ((weather.main.temp> 90) 
-            ? 'app hot'
-            : 'app warm')
-          : 'app chill')
-        : 'app')
-      : 'app'}>
+    <div className={getAppClassName()}>
       <main>
       <br/><br/>
         <div className="search-box">
