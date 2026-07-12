@@ -13,7 +13,7 @@ function App() {
       fetch(`${api.base}weather?q=${query}&units=Imperial&appid=${api.key}`)
       .then(res =>res.json())
       .then(result => {
-        setQuery('')                                
+        setQuery('')
         setWeather(result)
         console.log(result)
       })
@@ -33,10 +33,10 @@ function App() {
   }
 
   return (
-    <div className={(typeof weather.main != "undefined") 
-      ? ((weather.main.temp> 32) 
-        ? ((weather.main.temp> 65) 
-          ? ((weather.main.temp> 90) 
+    <div className={(typeof weather.main != "undefined")
+      ? ((weather.main.temp> 32)
+        ? ((weather.main.temp> 65)
+          ? ((weather.main.temp> 90)
             ? 'app hot'
             : 'app warm')
           : 'app chill')
@@ -45,7 +45,7 @@ function App() {
       <main>
       <br/><br/>
         <div className="search-box">
-          <input 
+          <input
           type="text"
           className="search-bar"
           placeholder="Search..."
